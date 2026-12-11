@@ -1,0 +1,171 @@
+protocol_version: canonical-osv-v1
+experiment:
+  id: chinese-final
+  dataset: ICDAR2011_Chinese
+  output_root: results/canonical_rerun/v1/chinese
+  split_files:
+  - splits/canonical/chinese/seed_42.json
+  - splits/canonical/chinese/seed_43.json
+  - splits/canonical/chinese/seed_44.json
+  - splits/canonical/chinese/seed_45.json
+  - splits/canonical/chinese/seed_46.json
+data:
+  root: data/SigComp2011/Chinese
+  writer_parser: sigcomp_manifest
+  inventory_file: canonical_inventory.json
+  train_pairs_per_writer: 3
+  validation_pairs_per_type_per_writer: 5
+  test_pairs_per_type_per_writer: 15
+preprocessing:
+  grayscale: true
+  invert: true
+  input_size:
+  - 224
+  - 224
+  interpolation: bilinear
+  channels: 3
+  imagenet_mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  imagenet_std:
+  - 0.229
+  - 0.224
+  - 0.225
+model:
+  backbone: vit_tiny_patch16_224
+  pretrained: true
+  pretrained_source: timm/vit_tiny_patch16_224.augreg_in21k_ft_in1k
+  pretrained_sha256: abcf8fc070c7a6304c150492157c7021dbbd366abd6cac2b4899ec3874039aa9
+  input_size:
+  - 224
+  - 224
+  - 3
+  embedding_dim: 128
+  freeze_depth: 2
+  freeze_patch_embedding: true
+  freeze_cls_token: true
+  freeze_position_embedding: true
+  projection_head:
+  - 192
+  - 256
+  - 128
+  dropout: 0.1
+  l2_normalization: true
+synthesis:
+  enabled: true
+  sigma_0: 0.6
+  gamma: 2.5
+  alpha: 2.0
+  rho: 0.5
+  curvature_sigma: 2.0
+  curvature_epsilon: 1.0e-06
+  curvature_normalization: segment_max
+  derivative_method: gaussian
+  tangent_sigma: 1.5
+  min_segment_length: 5
+  dwell_probability: 0.2
+  dwell_radius_min: 2
+  dwell_radius_max: 3
+  dwell_curvature_threshold: 0.6
+  thickening_curvature_threshold: 0.4
+  base_stroke_width: 1
+  thick_stroke_width: 2
+  candidate_count: 4
+  candidate_seed_stride: 101
+s_diff:
+  definition: beta_ssim*(1-SSIM)+beta_grad*D_grad
+  beta_ssim: 0.5
+  beta_grad: 0.5
+  gradient_epsilon: 1.0e-05
+  sobel_ksize: 3
+  selection_strategy: rank_ascending
+  ranking_fraction: 0.25
+  tie_breaker: candidate_index_ascending
+loss:
+  name: adaptive_contrastive
+  label_definition:
+    genuine: 1
+    negative: 0
+  label_smoothing: 0.05
+  margin_schedule: sigmoidal
+  fixed_margin: null
+  m_min: 0.6
+  m_max: 1.1
+  k: 0.5
+  t0: 7.5
+  synthetic_weight: 1.0
+training:
+  epochs: 15
+  batch_size: 32
+  positive_fraction: 0.5
+  optimizer: AdamW
+  learning_rate: 8.0e-05
+  weight_decay: 0.0001
+  warmup_epochs: 0
+  scheduler: none
+  eta_min: 0.0
+  gradient_clip: 1.0
+  mixed_precision: false
+  curriculum_enabled: true
+  seed: 42
+  deterministic_algorithms: true
+  num_workers: 0
+curriculum:
+  stage_1:
+    epochs:
+    - 1
+    - 5
+    negatives:
+    - random
+  stage_2:
+    epochs:
+    - 6
+    - 10
+    negatives:
+    - random
+    - skilled
+  stage_3:
+    epochs:
+    - 11
+    - 15
+    negatives:
+    - random
+    - skilled
+    - synthetic
+checkpoint_selection:
+  primary_metric: validation_skilled_eer
+  secondary_metric: validation_combined_eer
+  tertiary_metric: validation_loss
+  direction: minimize
+  tolerance: 1.0e-12
+evaluation:
+  num_thresholds: 4096
+  eer_interpolation: linear
+  fixed_frr_targets:
+  - 0.01
+  - 0.05
+  auc_definition: trapezoidal_tpr_vs_far
+  positive_if_distance_below_threshold: true
+  threshold_padding: 0.05
+  audit_tolerance: 1.0e-10
+provenance:
+  manifest_root: experiments/manifests
+  save_config_snapshot: true
+  hash_algorithm: sha256
+  require_clean_git: true
+  forbid_output_overwrite: true
+smoke:
+  input_size:
+  - 32
+  - 32
+  epochs: 3
+  batch_size: 8
+  writer_counts:
+    train: 2
+    validation: 2
+    test: 2
+  images_per_writer: 6
+  pairs_per_type_per_writer: 2
+  num_thresholds: 128
+  model: tiny_conv

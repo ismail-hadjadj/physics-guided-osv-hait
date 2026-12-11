@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this research companion, please cite the associated manuscript when published."
+title: "Neuromotor Synthesis and Vision Transformers for Cross-Script Offline Signature Verification"
+type: software
+authors:
+  - family-names: Hadjadj
+    given-names: Ismail
+    orcid: https://orcid.org/0000-0002-0854-0808
+  - family-names: Gattal
+    given-names: Abdeljalil
+    orcid: https://orcid.org/0000-0002-7986-2492
+  - family-names: Ayad
+    given-names: Mouloud
+    orcid: https://orcid.org/0000-0001-9858-8612
+  - family-names: Rouabhia
+    given-names: Djaber
+    orcid: https://orcid.org/0000-0002-9805-3017

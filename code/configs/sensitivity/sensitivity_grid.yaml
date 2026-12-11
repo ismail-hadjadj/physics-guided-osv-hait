@@ -1,0 +1,103 @@
+grid:
+  sigma_0:
+  - 0.3
+  - 0.6
+  - 0.9
+  gamma:
+  - 1.0
+  - 2.5
+  - 4.0
+  alpha:
+  - 1.0
+  - 1.5
+  - 2.0
+  synthetic_weight:
+  - 1.0
+  - 1.5
+  - 2.0
+  freeze_depth:
+  - 0
+  - 2
+  - 4
+  - 6
+  ranking_fraction:
+  - 0.1
+  - 0.25
+  - 0.5
+fixed_baseline:
+  experiment:
+    name: cedar_5fold_benchmark
+    dataset: CEDAR
+    seed: 42
+    num_folds: 5
+    test_writers_per_fold: 11
+    dev_writers_per_fold: 44
+    inner_train_writers: 36
+    inner_val_writers: 8
+    output_dir: results/final/CEDAR
+  data:
+    cedar_path: data/CEDAR
+    img_size:
+    - 224
+    - 224
+    in_channels: 3
+    batch_size: 32
+    num_workers: 0
+    dutch_path: data/SigComp2011/Dutch
+    chinese_path: data/SigComp2011/Chinese
+  model:
+    name: vit_tiny_patch16_224
+    pretrained: true
+    embedding_dim: 128
+    freeze_blocks: 4
+    use_l2_norm: true
+    dropout: 0.1
+  loss:
+    type: adaptive_contrastive
+    m_min: 0.6
+    m_max: 1.1
+    k: 0.5
+    t0: 7.5
+    label_smoothing: 0.05
+    synthetic_weight: 1.5
+  optimizer:
+    type: AdamW
+    lr: 8.0e-05
+    weight_decay: 0.0001
+    grad_clip: 1.0
+  training:
+    epochs: 15
+    curriculum:
+      stage1_epochs:
+      - 1
+      - 5
+      stage1_negatives:
+      - random
+      stage2_epochs:
+      - 6
+      - 10
+      stage2_negatives:
+      - random
+      - skilled
+      stage3_epochs:
+      - 11
+      - 15
+      stage3_negatives:
+      - random
+      - skilled
+      - synthetic
+  kinematics:
+    sigma_0: 0.6
+    gamma: 2.5
+    alpha: 1.5
+    rho: 0.5
+    dwell_probability: 0.2
+    dwell_radius_min: 2
+    dwell_radius_max: 3
+    dwell_curvature_threshold: 0.6
+    thickening_curvature_threshold: 0.4
+  synthesis:
+    beta_ssim: 0.5
+    beta_grad: 0.5
+    ranking_fraction: 0.25
+    epsilon: 1.0e-05

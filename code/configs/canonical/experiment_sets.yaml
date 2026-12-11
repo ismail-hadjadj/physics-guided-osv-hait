@@ -1,0 +1,48 @@
+schema_version: canonical-experiment-sets-v1
+base_config: configs/canonical/cedar.yaml
+split_files:
+  - splits/canonical/cedar/fold_0.json
+  - splits/canonical/cedar/fold_1.json
+  - splits/canonical/cedar/fold_2.json
+  - splits/canonical/cedar/fold_3.json
+  - splits/canonical/cedar/fold_4.json
+ablation:
+  output_root: results/canonical_rerun/v1/ablation
+  evaluation_scope: final_test
+  variants:
+    - id: full
+      overrides: {}
+    - id: no_synthesis
+      overrides: {synthesis.enabled: false}
+    - id: no_curriculum
+      overrides: {training.curriculum_enabled: false}
+    - id: fixed_margin
+      overrides: {loss.margin_schedule: fixed, loss.fixed_margin: 0.85}
+    - id: no_l2_normalization
+      overrides: {model.l2_normalization: false}
+    - id: unfrozen_prefix
+      overrides: {model.freeze_depth: 0, model.freeze_patch_embedding: false, model.freeze_cls_token: false, model.freeze_position_embedding: false}
+    - id: no_sdiff_ranking
+      overrides: {s_diff.selection_strategy: first_candidate}
+sensitivity:
+  output_root: results/canonical_rerun/v1/sensitivity
+  evaluation_scope: validation_only
+  variants:
+    - {id: sigma0_0p4, overrides: {synthesis.sigma_0: 0.4}}
+    - {id: sigma0_0p6, overrides: {synthesis.sigma_0: 0.6}}
+    - {id: sigma0_0p8, overrides: {synthesis.sigma_0: 0.8}}
+    - {id: gamma_1p5, overrides: {synthesis.gamma: 1.5}}
+    - {id: gamma_2p5, overrides: {synthesis.gamma: 2.5}}
+    - {id: gamma_3p5, overrides: {synthesis.gamma: 3.5}}
+    - {id: alpha_1p0, overrides: {synthesis.alpha: 1.0}}
+    - {id: alpha_1p5, overrides: {synthesis.alpha: 1.5}}
+    - {id: alpha_2p0, overrides: {synthesis.alpha: 2.0}}
+    - {id: synthetic_weight_1p0, overrides: {loss.synthetic_weight: 1.0}}
+    - {id: synthetic_weight_1p5, overrides: {loss.synthetic_weight: 1.5}}
+    - {id: synthetic_weight_2p0, overrides: {loss.synthetic_weight: 2.0}}
+    - {id: freeze_depth_2, overrides: {model.freeze_depth: 2}}
+    - {id: freeze_depth_4, overrides: {model.freeze_depth: 4}}
+    - {id: freeze_depth_6, overrides: {model.freeze_depth: 6}}
+    - {id: ranking_fraction_0p25, overrides: {s_diff.ranking_fraction: 0.25}}
+    - {id: ranking_fraction_0p50, overrides: {s_diff.ranking_fraction: 0.50}}
+    - {id: ranking_fraction_0p75, overrides: {s_diff.ranking_fraction: 0.75}}

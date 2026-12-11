@@ -1,0 +1,170 @@
+{
+  "schema_version": "canonical-final-config-lock-v1",
+  "lock_status": "LOCKED",
+  "absolute_lock_rule": "DO NOT change any scientific hyperparameter based on final-test results. If any parameter must change, invalidate publication_v1 and start publication_v2.",
+  "timestamp": "2026-09-14T05:54:15.162711+00:00",
+  "method_commit": "d547a99e69de9a564f1e0d8723dce97373d5d07e",
+  "dataset_indexing_commit": "94acc255f6da34214d833182dc0a540ab4a5a24e",
+  "sensitivity_evidence_path": "results/canonical/publication_v1/sensitivity/selection_evidence.json",
+  "selection_source": "CEDAR 5-Fold Validation Sensitivity Analysis (Inner Development Splits Only)",
+  "selection_metric": "Minimization of Inner Validation Skilled EER with Validation ROC-AUC tie-breaker",
+  "firewall_declaration": "NO FINAL TEST DATA USED FOR HYPERPARAMETER SELECTION",
+  "scientific_parameters": {
+    "model": {
+      "backbone": {
+        "value": "vit_tiny_patch16_224",
+        "source": "Canonical Architecture Specification",
+        "selected_epoch_rule": "min_validation_loss"
+      },
+      "freeze_depth": {
+        "value": 2,
+        "source": "OFAT Sensitivity Sweep (depth=2 vs 4 vs 6)",
+        "metric": "Validation Skilled EER: 5.50% vs 7.00% (depth 4)"
+      },
+      "embedding_dim": {
+        "value": 128,
+        "source": "Canonical Architecture Specification"
+      },
+      "l2_normalization": {
+        "value": true,
+        "source": "Canonical Architecture Specification"
+      },
+      "projection_head": {
+        "value": [
+          192,
+          256,
+          128
+        ],
+        "source": "Canonical Architecture Specification"
+      },
+      "dropout": {
+        "value": 0.1,
+        "source": "Canonical Architecture Specification"
+      }
+    },
+    "synthesis": {
+      "enabled": {
+        "value": true,
+        "source": "Canonical Architecture Specification"
+      },
+      "sigma_0": {
+        "value": 0.6,
+        "source": "OFAT Sensitivity Sweep (sigma0=0.4, 0.6, 0.8)",
+        "metric": "Validation Skilled EER: 7.00%"
+      },
+      "gamma": {
+        "value": 2.5,
+        "source": "OFAT Sensitivity Sweep (gamma=1.5, 2.5, 3.5)",
+        "metric": "Validation Skilled EER: 7.00%"
+      },
+      "alpha": {
+        "value": 2.0,
+        "source": "OFAT Sensitivity Sweep (alpha=1.0, 1.5, 2.0)",
+        "metric": "Validation Skilled EER: 7.00%, Combined EER: 13.00%"
+      },
+      "rho": {
+        "value": 0.5,
+        "source": "Canonical Synthesis Specification"
+      },
+      "curvature_sigma": {
+        "value": 2.0,
+        "source": "Canonical Synthesis Specification"
+      },
+      "candidate_count": {
+        "value": 4,
+        "source": "Canonical Synthesis Specification"
+      }
+    },
+    "s_diff": {
+      "selection_strategy": {
+        "value": "rank_ascending",
+        "source": "Canonical Specification"
+      },
+      "ranking_fraction": {
+        "value": 0.25,
+        "source": "OFAT Sensitivity Sweep (fraction=0.25, 0.50, 0.75)",
+        "metric": "Validation Skilled EER: 7.00%"
+      },
+      "beta_ssim": {
+        "value": 0.5,
+        "source": "Canonical Specification"
+      },
+      "beta_grad": {
+        "value": 0.5,
+        "source": "Canonical Specification"
+      }
+    },
+    "loss": {
+      "name": {
+        "value": "adaptive_contrastive",
+        "source": "Canonical Loss Specification"
+      },
+      "synthetic_weight": {
+        "value": 1.0,
+        "source": "OFAT Sensitivity Sweep (weight=1.0, 1.5, 2.0)",
+        "metric": "Validation Skilled EER: 7.00%, Combined EER: 13.00%"
+      },
+      "margin_schedule": {
+        "value": "sigmoidal",
+        "source": "Canonical Loss Specification"
+      },
+      "m_min": {
+        "value": 0.6,
+        "source": "Canonical Loss Specification"
+      },
+      "m_max": {
+        "value": 1.1,
+        "source": "Canonical Loss Specification"
+      },
+      "k": {
+        "value": 0.5,
+        "source": "Canonical Loss Specification"
+      },
+      "t0": {
+        "value": 7.5,
+        "source": "Canonical Loss Specification"
+      },
+      "label_smoothing": {
+        "value": 0.05,
+        "source": "Canonical Loss Specification"
+      }
+    },
+    "training": {
+      "epochs": {
+        "value": 15,
+        "source": "Canonical Protocol Specification"
+      },
+      "batch_size": {
+        "value": 32,
+        "source": "Canonical Protocol Specification"
+      },
+      "optimizer": {
+        "value": "AdamW",
+        "source": "Canonical Protocol Specification"
+      },
+      "learning_rate": {
+        "value": 8e-05,
+        "source": "Canonical Protocol Specification"
+      },
+      "weight_decay": {
+        "value": 0.0001,
+        "source": "Canonical Protocol Specification"
+      },
+      "gradient_clip": {
+        "value": 1.0,
+        "source": "Canonical Protocol Specification"
+      },
+      "curriculum_enabled": {
+        "value": true,
+        "source": "Canonical Protocol Specification"
+      }
+    }
+  },
+  "locked_config_hashes": {
+    "configs/canonical/publication_v1/cedar.yaml": "dec807ad4805eb1de6a4fbba381a945edd512a63004cb04e416ab22e35267e46",
+    "configs/canonical/publication_v1/dutch.yaml": "c2090d9208ad83e54aef55539a270076fff42f4847d61ead4b29c46e49ef41a2",
+    "configs/canonical/publication_v1/chinese.yaml": "ef1807625a4c6e0c2eea1b1b40f9edaa1c065f54df3b782059e00b74d2b44899",
+    "configs/canonical/publication_v1/transfer.yaml": "47a7fbd8a613948ed5daf273c8a31e462edc91fc663bbe396b43d7e2bb6e8920",
+    "configs/canonical/publication_v1/ablation.yaml": "f2083071baaee9a8d7e28d28501123fe616be3a40cd8485e18bd65caaf15a8c9"
+  }
+}
